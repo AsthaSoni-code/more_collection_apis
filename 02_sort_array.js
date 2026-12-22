@@ -1,18 +1,14 @@
 const orderBy = (items, selectValue, direction) => {
-  if (direction === "asc") {
-    for (let i = 0; i < items.length; i++) {
-      if (
-        direction === "asc" &&
-        selectValue(items[i]) > selectValue(items[i + 1])
-      ) {
-        return ([items[i], items[i + 1]] = [items[i + 1], items[i]]);
-      }
-      if (
-        direction === "desc" &&
-        selectValue(items[i]) < selectValue(items[i + 1])
-      ) {
-        return ([items[i], items[i + 1]] = [items[i + 1], items[i]]);
-      }
-    }
-  }
+  const ascending = (left, right) => selectValue(left) - selectValue(right);
+  const descending = (left, right) => selectValue(right) - selectValue(left);
+
+  let action;
+
+  if (direction === "asc") action = ascending;
+  if (direction === "desc") action = descending;
+
+  const sorted = items.toSorted(action);
+  return sorted;
 };
+
+module.exports = { orderBy };
