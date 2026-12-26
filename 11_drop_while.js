@@ -1,8 +1,6 @@
 const dropWhile = function (items, predicate) {
   let isAcceptable = true;
   const result = items.reduce((acc, n) => {
-    console.log(acc);
-
     if (!predicate(n)) {
       isAcceptable = false;
     }
